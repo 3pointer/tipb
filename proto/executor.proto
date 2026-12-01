@@ -397,6 +397,15 @@ message TiFlashScanContext {
 	optional uint64 total_vector_idx_search_discarded_nodes = 106;
 	optional uint64 total_vector_idx_read_vec_time_ms = 107;
 	optional uint64 total_vector_idx_read_others_time_ms = 108;
+
+	// NGram Bloom pruning on classic Stable DMFiles. Pack counts are per file and column.
+	optional uint64 ngram_candidate_packs = 220;
+	optional uint64 ngram_covered_packs = 221;
+	optional uint64 ngram_read_bytes = 222;
+	optional uint64 ngram_probes = 223;
+	optional uint64 ngram_skipped_packs = 224;
+	optional uint64 ngram_range_skips = 225;
+	optional uint64 ngram_disabled_by_setting = 226;
 }
 
 message TiFlashWaitSummary {
